@@ -1,0 +1,34 @@
+:root { font-family: 'Trebuchet MS', Arial, sans-serif; color: white; background: #91bfe5; }
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+#app, #scene { position: fixed; inset: 0; width: 100%; height: 100%; }
+#scene { display: block; }
+.cinema { position: fixed; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(20,49,76,.24), transparent 22%, transparent 72%, rgba(15,26,38,.68)); }
+header { position: absolute; top: 0; left: 0; right: 0; height: 92px; display: flex; align-items: center; justify-content: space-between; padding: 0 54px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.brand { display: flex; align-items: center; gap: 12px; font: 800 19px 'Barlow Condensed', sans-serif; letter-spacing: 2.4px; }
+.brand-mark { width: 24px; height: 24px; border: 5px solid #fff; transform: rotate(30deg) skew(-8deg); box-shadow: 4px 4px 0 rgba(255,255,255,.28); }
+.episode { font: 700 12px 'DM Sans', sans-serif; letter-spacing: 3px; opacity: .82; }
+.episode b { margin: 0 10px; opacity: .45; }
+.caption { position: absolute; left: 54px; bottom: 132px; opacity: 0; transform: translateY(18px); text-shadow: 0 3px 18px rgba(21,48,70,.38); transition: opacity .55s, transform .55s; }
+.caption.show { opacity: 1; transform: translateY(0); }
+.eyebrow { display: block; margin-bottom: 5px; font: 700 12px 'DM Sans', sans-serif; letter-spacing: 4px; }
+.caption h1 { margin: 0; font: 800 clamp(48px, 7vw, 92px)/.88 'Barlow Condensed', sans-serif; letter-spacing: -2px; }
+.controls { position: absolute; left: 54px; right: 54px; bottom: 42px; height: 58px; display: flex; align-items: center; gap: 16px; pointer-events: auto; }
+.controls button { border: 0; color: white; cursor: pointer; pointer-events: auto; }
+#play { width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.38); font-size: 16px; backdrop-filter: blur(10px); }
+.controls > span { font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+.timeline { flex: 1; height: 3px; background: rgba(255,255,255,.26); overflow: hidden; }
+#progress { height: 100%; width: 0; background: #fff; box-shadow: 0 0 12px white; }
+.record { height: 44px; margin-left: 10px; padding: 0 18px; border-radius: 4px; background: #e95d52; font: 800 11px 'DM Sans', sans-serif; letter-spacing: 1.5px; display: flex; align-items: center; gap: 8px; }
+.record span { width: 8px; height: 8px; border-radius: 50%; background: white; }
+.record.active { background: #b93232; }
+.record.active span { animation: pulse .8s infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+@media (max-width: 700px) {
+  header { height: 72px; padding: 0 22px; }
+  .episode { display: none; }
+  .caption { left: 22px; bottom: 112px; }
+  .caption h1 { font-size: 46px; }
+  .controls { left: 22px; right: 22px; bottom: 28px; gap: 9px; }
+  .record { width: 44px; padding: 0; justify-content: center; font-size: 0; margin-left: 3px; }
+}
